@@ -3,7 +3,7 @@ friend_list = ["молоко", "банани", "яйця", "сік", "печив
 
 summary_list = []
 summary_list = my_list + friend_list
-print(f"Список товарыв в обох списках: {summary_list}")
+print(f"Список товарів в обох списках: {summary_list}")
 
 length_list = len(summary_list)
 print(length_list)
