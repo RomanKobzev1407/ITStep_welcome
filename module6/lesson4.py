@@ -33,11 +33,24 @@
 #     print(f"{index + 1}. {colors[index]}")
 
 # Завдання 2
-text = input("Введіть слова через пробіл: ")
-list = text.split(" ")
-print(list)
-for i in range(len(list)):
-    list[i] = "**" + list[i] + "**"
-print(list)
-new_text = ", ".join(list)
-print(new_text)
+# text = input("Введіть слова через пробіл: ")
+# list = text.split(" ")
+# print(list)
+# for i in range(len(list)):
+#     list[i] = "**" + list[i] + "**"
+# print(list)
+# new_text = ", ".join(list)
+# print(new_text)
+
+# Завдання 3
+products = ["хліб", "молоко", "сир", "яблука", "кава"]
+prices = [20.5, 28.0, 120.0, 45.3, 89.9]
+
+product = input("Введіть назву товару: ")
+
+if product in products:
+    idx = products.index(product)
+    price = prices[idx]
+    print(f"Ціна товару {product}: {price} грн")
+else:
+    print("Такого товару немає в списку.")
