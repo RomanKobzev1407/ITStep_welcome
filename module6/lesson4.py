@@ -21,9 +21,8 @@
 #     upper_colors.append(color.upper())
 # print(upper_colors)
 #
-# for color in colors:
-#     if color == "blue":
-#         colors.remove("blue")
+# if "blue" in colors:
+#   colors.remove("blue")
 # print(colors)
 #
 # colors.sort()
@@ -34,12 +33,12 @@
 
 # Завдання 2
 # text = input("Введіть слова через пробіл: ")
-# list = text.split(" ")
-# print(list)
-# for i in range(len(list)):
-#     list[i] = "**" + list[i] + "**"
-# print(list)
-# new_text = ", ".join(list)
+# words = text.split(" ")
+# print(words)
+# for i in range(len(words)):
+#     words[i] = "**" + words[i] + "**"
+# print(words)
+# new_text = ", ".join(words)
 # print(new_text)
 
 # Завдання 3
@@ -108,26 +107,30 @@
 #
 #     elif action == 2:
 #         user_item = input("Введіть назву товару у кошику: ")
-#         user_items.pop(user_item)
-#         user_counts.pop(user_item)
-#
-#         print(f"Товар {user_item} видалено з кошику")
-#         print(f"{user_items = }")
-#         print(f"{user_counts = }")
+#         if user_item in shop_items:
+#             idx = shop_items.index(user_item)
+#             user_items.pop(idx)
+#             user_counts.pop(idx)
+#             print(f"Товар {user_item} видалено з кошику")
+#             print(f"{user_items = }")
+#             print(f"{user_counts = }")
+#         else:
+#             print("Такого товару немає в списку.")
+#             continue
 #
 #     elif action == 3:
 #         summary = 0
 #         for k in range(len(user_counts)):
-#             index = user_items[k]
-#             summary += user_counts[k] * shop_prices[index]
+#             product = user_items[k]
+#             if product in shop_items:
+#                 idx = shop_items.index(product)
+#             summary += user_counts[k] * shop_prices[idx]
 #
 #         print(f"Загальна вартість товарів у кошику: {summary}")
 #
 #     elif action == 4:
-#         for j in range(len(user_counts)):
-#             user_items.pop(j)
-#             user_counts.pop(j)
-#
+#         user_items = []
+#         user_counts = []
 #         print("Товари з кошику видалені")
 #         print(f"{user_items = }")
 #         print(f"{user_counts = }")
@@ -161,4 +164,6 @@ bonus = random.randint(5, 10)
 if chosen_stat in STAT_NAMES:
     idx = STAT_NAMES.index(chosen_stat)
     stats[idx] += bonus
-print(stats)
+print("Нові харастеристики: ")
+for i in range(len(STAT_NAMES)):
+    print(STAT_NAMES[i] + ": " + str(stats[i]))
