@@ -147,23 +147,118 @@
 #             print(f"{shop_items[i]} {shop_prices[i]}")
 
 # Завдання 5
-import random
+# import random
+#
+# # назви статів
+# STAT_NAMES = ["Strength", "Wisdom", "Intelligence", "Charisma", "Dexterity"]
+# print(STAT_NAMES)
+# # значення статів, на початку 0
+# stats = [0] * len(STAT_NAMES)
+#
+# # назва стату для підвищення
+# chosen_stat = input("\nОберіть характеристику для покращення: ")
+#
+# # випадкове число від 5 до 10
+# bonus = random.randint(5, 10)
+#
+# if chosen_stat in STAT_NAMES:
+#     idx = STAT_NAMES.index(chosen_stat)
+#     stats[idx] += bonus
+# print("Нові харастеристики: ")
+# for i in range(len(STAT_NAMES)):
+#     print(STAT_NAMES[i] + ": " + str(stats[i]))
 
-# назви статів
+# Завдання 6
 STAT_NAMES = ["Strength", "Wisdom", "Intelligence", "Charisma", "Dexterity"]
 print(STAT_NAMES)
 # значення статів, на початку 0
-stats = [0] * len(STAT_NAMES)
+stats = [50] * len(STAT_NAMES)
 
-# назва стату для підвищення
-chosen_stat = input("\nОберіть характеристику для покращення: ")
 
-# випадкове число від 5 до 10
-bonus = random.randint(5, 10)
+fireball = [12, 15, 28, 10, 5]
+lightning = [7, 13, 15, 30, 10]
+silence = [23, 10, 12, 7, 18]
+while True:
+    print("Варіанти дій")
+    print("1. Подивитися свої стати")
+    print("2. Збільшити значення стату")
+    print("3. Переглянути список скілів")
+    print("4. Переглянути кількість потрібних статів")
+    print("5. Застосувати скіл")
+    print("6. Вихід")
+    action = int(input("Виберіть один з варіантів: "))
+    if action < 1 or action > 6:
+        print("Неправильна дія")
+        continue
 
-if chosen_stat in STAT_NAMES:
-    idx = STAT_NAMES.index(chosen_stat)
-    stats[idx] += bonus
-print("Нові харастеристики: ")
-for i in range(len(STAT_NAMES)):
-    print(STAT_NAMES[i] + ": " + str(stats[i]))
+    if action == 6:
+        print("Завершення покупок")
+        break
+
+    if action == 1:
+        print("Поточні харастеристики: ")
+        for i in range(len(STAT_NAMES)):
+            print(STAT_NAMES[i] + ": " + str(stats[i]))
+
+    elif action == 2:
+        # назва стату для підвищення
+        chosen_stat = input("\nОберіть характеристику для покращення: ")
+        bonus = int(input("Введіть величину приросту: "))
+        if chosen_stat in STAT_NAMES:
+            idx = STAT_NAMES.index(chosen_stat)
+            stats[idx] += bonus
+
+        print("Нові харастеристики: ")
+        for i in range(len(STAT_NAMES)):
+            print(STAT_NAMES[i] + ": " + str(stats[i]))
+
+    elif action == 3:
+        print("Список скилів: ")
+        print("1. fireball")
+        print("2. lighting")
+        print("3. silence")
+
+    elif action == 4:
+        skill = input("Введіть назву скілу: ")
+        if skill == "fireball":
+            for i in range(len(STAT_NAMES)):
+                print(STAT_NAMES[i] + ": " + str(fireball[i]))
+        elif skill == "lighting":
+            for i in range(len(STAT_NAMES)):
+                print(STAT_NAMES[i] + ": " + str(lightning[i]))
+        elif skill == "silence":
+            for i in range(len(STAT_NAMES)):
+                print(STAT_NAMES[i] + ": " + str(silence[i]))
+        else:
+            print("Неправильна назва скілу")
+            continue
+
+    elif action == 5:
+        skill = input("Введіть назву скілу: ")
+        if skill == "fireball":
+            for i in range(len(STAT_NAMES)):
+                if stats[i] < fireball[i]:
+                    print(f"Недостатній рівень стату {STAT_NAMES[i]}")
+                    continue
+                else:
+                    stats[i] -= fireball[i]
+            print("Скіл застосованно")
+        elif skill == "lightning":
+            for i in range(len(STAT_NAMES)):
+                if stats[i] < lightning[i]:
+                    print(f"Недостатній рівень стату {STAT_NAMES[i]}")
+                    continue
+                else:
+                    stats[i] -= lightning[i]
+            print("Скіл застосованно")
+        elif skill == "silence":
+            for i in range(len(STAT_NAMES)):
+                if stats[i] < silence[i]:
+                    print(f"Недостатній рівень стату {STAT_NAMES[i]}")
+                    continue
+                else:
+                    stats[i] -= silence[i]
+            print("Скіл застосованно")
+        else:
+            print("Неправильна назва скілу")
+            continue
