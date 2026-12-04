@@ -173,55 +173,98 @@
 
 # [ІР-адреса] – [дата/час] – "[метод] [URL] [HTTP-версія]" – [статус]
 
-logs = [
-    '192.168.1.1 – 2025-06-01T12:00:00 – "GET /home HTTP/1.1" – 200 OK',
-    '192.168.1.2 – 2025-06-01T12:01:00 – "POST /login HTTP/1.1" – 403 Forbidden',
-    '192.168.1.3 – 2025-06-01T12:02:00 – "DELETE /user/123 HTTP/1.1" – 200 OK',
-    '192.168.1.4 – 2025-06-01T12:03:00 – "GET /about HTTP/1.1" – 404 Not Found',
-    '192.168.1.1 – 2025-06-01T12:04:00 – "GET /home HTTP/1.1" – 200 OK',
-    '192.168.1.5 – 2025-06-01T12:05:00 – "POST /upload HTTP/1.1" – 500 Int Server Err',
-]
+# logs = [
+#     '192.168.1.1 – 2025-06-01T12:00:00 – "GET /home HTTP/1.1" – 200 OK',
+#     '192.168.1.2 – 2025-06-01T12:01:00 – "POST /login HTTP/1.1" – 403 Forbidden',
+#     '192.168.1.3 – 2025-06-01T12:02:00 – "DELETE /user/123 HTTP/1.1" – 200 OK',
+#     '192.168.1.4 – 2025-06-01T12:03:00 – "GET /about HTTP/1.1" – 404 Not Found',
+#     '192.168.1.1 – 2025-06-01T12:04:00 – "GET /home HTTP/1.1" – 200 OK',
+#     '192.168.1.5 – 2025-06-01T12:05:00 – "POST /upload HTTP/1.1" – 500 Int Server Er',
+# ]
+#
+# adresses = []
+# dates = []
+# methods = []
+# statuses = []
+# for log in logs:
+#     temp_list = log.split(" – ")
+#     adresses.append(temp_list[0])
+#     dates.append(temp_list[1])
+#     methods.append(temp_list[2])
+#     statuses.append(temp_list[3])
+#
+# print(adresses)
+# print(dates)
+# print(methods)
+# print(statuses)
+#
+# correct_adresses = []
+# for i in range(len(adresses)):
+#     if adresses[i] not in adresses[i + 1 :]:
+#         correct_adresses.append(adresses[i])
+# print(correct_adresses)
+#
+# count_post = 0
+# count_get = 0
+# count_delete = 0
+# for method in methods:
+#     method = method.strip('"')
+#     temp_list = method.split(" /")
+#
+#     if temp_list[0] == "POST":
+#         count_post += 1
+#     elif temp_list[0] == "GET":
+#         count_get += 1
+#     elif temp_list[0] == "DELETE":
+#         count_delete += 1
+#
+# print(f"Кількість запросів POST: {count_post}")
+# print(f"Кількість запросів GET: {count_get}")
+# print(f"Кількість запросів DELETE: {count_delete}")
+#
+# for status in statuses:
+#     if status != "200 OK":
+#         print(f"Статус з помилкою: {status}")
 
-adresses = []
-dates = []
-methods = []
-statuses = []
-for log in logs:
-    temp_list = log.split(" – ")
-    adresses.append(temp_list[0])
-    dates.append(temp_list[1])
-    methods.append(temp_list[2])
-    statuses.append(temp_list[3])
+# Завдання 6
+text = input("Введіть слова через пробіл: ")
+words = text.split(" ")
+print(words)
 
-print(adresses)
-print(dates)
-print(methods)
-print(statuses)
+count_words = len(words)
+print(f"Кількість слів: {count_words}")
 
-correct_adresses = []
-for i in range(len(adresses)):
-    if adresses[i] not in adresses[i + 1 :]:
-        correct_adresses.append(adresses[i])
-print(correct_adresses)
+count_letters = 0
+max_word = len(words[0])
+min_word = len(words[0])
+max_words = []
+min_words = []
 
-count_post = 0
-count_get = 0
-count_delete = 0
-for method in methods:
-    method = method.strip('"')
-    temp_list = method.split(" /")
+for word in words:
+    length_word = len(word)
+    count_letters += length_word
 
-    if temp_list[0] == "POST":
-        count_post += 1
-    elif temp_list[0] == "GET":
-        count_get += 1
-    elif temp_list[0] == "DELETE":
-        count_delete += 1
+    if length_word > max_word:
+        max_word = length_word
+        max_words = []
+        max_words.append(word)
 
-print(f"Кількість запросів POST: {count_post}")
-print(f"Кількість запросів GET: {count_get}")
-print(f"Кількість запросів DELETE: {count_delete}")
+    elif length_word == max_word:
+        if word not in max_words:
+            max_words.append(word)
 
-for status in statuses:
-    if status != "200 OK":
-        print(f"Статус з помилкою: {status}")
+    if length_word < min_word:
+        min_word = length_word
+        min_words = []
+        min_words.append(word)
+
+    elif length_word == min_word:
+        if word not in min_words:
+            min_words.append(word)
+
+average_word = count_letters / count_words
+print(f"Середня довжина слів: {average_word}")
+print(f"Мінімальна довжина слова: {min_word}")
+print(f"{min_words}")
+print(f"Максимальна довжина слова: {max_word}")
+print(f"{max_words}")
