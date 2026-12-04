@@ -129,42 +129,99 @@
 #         print(f"Дані щодо студента {name_student} видалено")
 
 # Завдання 4
-import random
+# import random
+#
+# words = [
+#     "абрикос",
+#     "банан",
+#     "виноград",
+#     "груша",
+#     "кавун",
+#     "лимон",
+#     "мандарин",
+#     "персик",
+#     "слива",
+#     "яблуко",
+# ]
+#
+# guessed_word = random.choice(words)
+# print(f"Загадане слово: {guessed_word}")
+# length = len(words)
+# step = 1
+# index = int(length / 2)
+# while True:
+#     current_word = words[index]
+#     print(current_word)
+#
+#     if current_word == guessed_word:
+#         print("Загадане слово знайдено")
+#         break
+#
+#     step += 1
+#     delta_index = int(length / 2**step)
+#
+#     if delta_index == 0:
+#         print("Пошук припинено")
+#         break
+#     if current_word > guessed_word:
+#         index -= delta_index
+#     else:
+#         index += delta_index
+#     print(index)
 
-words = [
-    "абрикос",
-    "банан",
-    "виноград",
-    "груша",
-    "кавун",
-    "лимон",
-    "мандарин",
-    "персик",
-    "слива",
-    "яблуко",
+# Завдання 5
+
+# [ІР-адреса] – [дата/час] – "[метод] [URL] [HTTP-версія]" – [статус]
+
+logs = [
+    '192.168.1.1 – 2025-06-01T12:00:00 – "GET /home HTTP/1.1" – 200 OK',
+    '192.168.1.2 – 2025-06-01T12:01:00 – "POST /login HTTP/1.1" – 403 Forbidden',
+    '192.168.1.3 – 2025-06-01T12:02:00 – "DELETE /user/123 HTTP/1.1" – 200 OK',
+    '192.168.1.4 – 2025-06-01T12:03:00 – "GET /about HTTP/1.1" – 404 Not Found',
+    '192.168.1.1 – 2025-06-01T12:04:00 – "GET /home HTTP/1.1" – 200 OK',
+    '192.168.1.5 – 2025-06-01T12:05:00 – "POST /upload HTTP/1.1" – 500 Int Server Err',
 ]
 
-guessed_word = random.choice(words)
-print(f"Загадане слово: {guessed_word}")
-length = len(words)
-step = 1
-index = int(length / 2)
-while True:
-    current_word = words[index]
-    print(current_word)
+adresses = []
+dates = []
+methods = []
+statuses = []
+for log in logs:
+    temp_list = log.split(" – ")
+    adresses.append(temp_list[0])
+    dates.append(temp_list[1])
+    methods.append(temp_list[2])
+    statuses.append(temp_list[3])
 
-    if current_word == guessed_word:
-        print("Загадане слово знайдено")
-        break
+print(adresses)
+print(dates)
+print(methods)
+print(statuses)
 
-    step += 1
-    delta_index = int(length / 2**step)
+correct_adresses = []
+for i in range(len(adresses)):
+    if adresses[i] not in adresses[i + 1 :]:
+        correct_adresses.append(adresses[i])
+print(correct_adresses)
 
-    if delta_index == 0:
-        print("Пошук припинено")
-        break
-    if current_word > guessed_word:
-        index -= delta_index
-    else:
-        index += delta_index
-    print(index)
+count_post = 0
+count_get = 0
+count_delete = 0
+for method in methods:
+    method = method.strip('"')
+    temp_list = method.split(" /")
+
+    if temp_list[0] == "POST":
+        count_post += 1
+    elif temp_list[0] == "GET":
+        count_get += 1
+    elif temp_list[0] == "DELETE":
+        count_delete += 1
+
+print(f"Кількість запросів POST: {count_post}")
+print(f"Кількість запросів GET: {count_get}")
+print(f"Кількість запросів DELETE: {count_delete}")
+
+for status in statuses:
+    if status != "200 OK":
+        print(f"Статус з помилкою: {status}")
