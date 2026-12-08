@@ -26,13 +26,31 @@
 
 
 # Завдання 3
-def get_positive_number(hint_text):
+# def get_positive_number(hint_text):
+#     while True:
+#         number = int(input(hint_text))
+#         if number > 0:
+#             break
+#     return number
+#
+#
+# age = get_positive_number("Введіть ваш вік: ")
+# print("Ваш вік:", age)
+
+
+# Завдання 4
+def calculate_delivery(hint_text):
     while True:
-        number = int(input(hint_text))
-        if number > 0:
-            break
-    return number
+        order_price = int(input(hint_text))
+        if order_price <= 0:
+            continue
+        if order_price >= 1000:
+            result = 0
+        else:
+            result = 80
+        break
+    return result
 
 
-age = get_positive_number("Введіть ваш вік: ")
-print("Ваш вік:", age)
+delivery = calculate_delivery("Введіть вартість замовлення: ")
+print("Вартість доставки:", delivery)
