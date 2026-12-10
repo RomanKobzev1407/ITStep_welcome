@@ -1,15 +1,32 @@
 # Завдання 1
-def show_list(items, heading):
-    if not items:
-        print("Список порожній")
-        return
-    print(heading)
-    for item in items:
-        print("  " + str(item))
+# def show_list(items, heading):
+#     if not items:
+#         print("Список порожній")
+#         return
+#     print(heading)
+#     for item in items:
+#         print("  " + str(item))
+#
+#
+# # приклад використання
+# products = ["Молоко", "Хліб", "Яйця", "Сир"]
+# show_list(products, "Вміст кошика")
+#
+# show_list([], "Bміст кошика")
 
 
-# приклад використання
-products = ["Молоко", "Хліб", "Яйця", "Сир"]
-show_list(products, "Вміст кошика")
+# Завдання 2
+def find_names(names, letter):
+    correct_names = []
 
-show_list([], "Bміст кошика")
+    for name in names:
+        if name.lower().startswith(letter.lower()):
+            correct_names.append(name)
+
+    return correct_names
+
+
+names = ["Анна", "Андрій", "Олег", "Олександр", "Марія", "Артем"]
+filtered_names = find_names(names, "а")
+
+print(filtered_names)
