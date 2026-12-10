@@ -16,17 +16,29 @@
 
 
 # Завдання 2
-def find_names(names, letter):
-    correct_names = []
+# def find_names(names, letter):
+#     correct_names = []
+#
+#     for name in names:
+#         if name.lower().startswith(letter.lower()):
+#             correct_names.append(name)
+#
+#     return correct_names
+#
+#
+# names = ["Анна", "Андрій", "Олег", "Олександр", "Марія", "Артем"]
+# filtered_names = find_names(names, "а")
+#
+# print(filtered_names)
 
-    for name in names:
-        if name.lower().startswith(letter.lower()):
-            correct_names.append(name)
 
-    return correct_names
+# Завдання 3
+def remove_item(prev_list, item):
+    while item in prev_list:
+        prev_list.remove(item)
+    return
 
 
-names = ["Анна", "Андрій", "Олег", "Олександр", "Марія", "Артем"]
-filtered_names = find_names(names, "а")
-
-print(filtered_names)
+numbers = [1, 2, 3, 4, 5]
+remove_item(numbers, 5)
+print(numbers)
