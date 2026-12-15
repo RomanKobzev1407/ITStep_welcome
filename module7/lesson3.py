@@ -32,20 +32,18 @@ def order_drink(
 ) -> None:
     print(name)
     print(" " * 5 + size + "розмір")
+
     if milk_kind == "без молока":
-        if sugar == 0:
-            print(" " * 5 + milk_kind, "без цукру", sep=", ")
-        else:
-            print(" " * 5 + milk_kind, str(sugar) + " ложки цукру", sep=", ")
+        milk_part = milk_kind
     else:
-        if sugar == 0:
-            print(" " * 5 + milk_kind + "молоко", "без цукру", sep=", ")
-        else:
-            print(
-                " " * 5 + milk_kind + "молоко",
-                str(sugar) + " ложки цукру",
-                sep=", ",
-            )
+        milk_part = milk_kind + " молоко"
+
+    if sugar == 0:
+        sugar_part = "без цукру"
+    else:
+        sugar_part = str(sugar) + " ложки цукру"
+
+    print(" " * 5 + milk_part, sugar_part, sep=", ")
 
     if place:
         print(" " * 5 + "з собою")
