@@ -56,9 +56,8 @@
 #     name="Капучино", size="великий ", sugar=0, milk_kind="без молока", place=False
 # )
 
+
 # Завдання 3
-
-
 def travel_bag(
     days: int,
     season="літо",
