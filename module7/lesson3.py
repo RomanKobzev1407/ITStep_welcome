@@ -27,31 +27,79 @@
 
 
 # Завдання 2
-def order_drink(
-    name: str, size: str, sugar: int, milk_kind="без молока", place=False
-) -> None:
-    print(name)
-    print(" " * 5 + size + "розмір")
+# def order_drink(
+#     name: str, size: str, sugar: int, milk_kind="без молока", place=False
+# ) -> None:
+#     print(name)
+#     print(" " * 5 + size + "розмір")
+#
+#     if milk_kind == "без молока":
+#         milk_part = milk_kind
+#     else:
+#         milk_part = milk_kind + " молоко"
+#
+#     if sugar == 0:
+#         sugar_part = "без цукру"
+#     else:
+#         sugar_part = str(sugar) + " ложки цукру"
+#
+#     print(" " * 5 + milk_part, sugar_part, sep=", ")
+#
+#     if place:
+#         print(" " * 5 + "з собою")
+#     else:
+#         print(" " * 5 + "в закладі")
+#
+#
+# order_drink(name="Лате", size="середній ", sugar=2, milk_kind="вівсяне ", place=True)
+# order_drink(
+#     name="Капучино", size="великий ", sugar=0, milk_kind="без молока", place=False
+# )
 
-    if milk_kind == "без молока":
-        milk_part = milk_kind
+# Завдання 3
+
+
+def travel_bag(
+    days: int,
+    season="літо",
+    main_things=None,
+    add_things=None,
+) -> list:
+    result_list = ["паспорт", "зарядка", "гроші"]
+    summer_things = ["сонцезахисний крем", "окуляри"]
+    autumn_things = ["дощовик"]
+    winter_things = ["шапка", "рукавиці"]
+
+    if main_things is not None:
+        for thing in main_things:
+            result_list.append(thing)
+
+    if season == "зима":
+        for thing in winter_things:
+            result_list.append(thing)
+    elif season == "осінь":
+        for thing in autumn_things:
+            result_list.append(thing)
     else:
-        milk_part = milk_kind + " молоко"
+        for thing in summer_things:
+            result_list.append(thing)
 
-    if sugar == 0:
-        sugar_part = "без цукру"
-    else:
-        sugar_part = str(sugar) + " ложки цукру"
+    if days > 7:
+        result_list.append("додатковий одяг")
 
-    print(" " * 5 + milk_part, sugar_part, sep=", ")
+    if add_things is not None:
+        for thing in add_things:
+            result_list.append(thing)
 
-    if place:
-        print(" " * 5 + "з собою")
-    else:
-        print(" " * 5 + "в закладі")
+    return result_list
 
 
-order_drink(name="Лате", size="середній ", sugar=2, milk_kind="вівсяне ", place=True)
-order_drink(
-    name="Капучино", size="великий ", sugar=0, milk_kind="без молока", place=False
-)
+travel_list = travel_bag(days=8, season="зима", add_things=["санки", "лижі"])
+print(travel_list)
+travel_list = travel_bag(days=7, season="зима", add_things=["санки"])
+print(travel_list)
+
+travel_list = travel_bag(days=8, season="літо", add_things=["самокат", "ласти"])
+print(travel_list)
+travel_list = travel_bag(days=7, season="літо", add_things=["велосипед"])
+print(travel_list)
