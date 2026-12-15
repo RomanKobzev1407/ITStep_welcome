@@ -28,22 +28,22 @@
 
 # Завдання 2
 def order_drink(
-    name: str, size: str, sugar_spoon: int, milk_kind="без молока", place=False
+    name: str, size: str, sugar: int, milk_kind="без молока", place=False
 ) -> None:
     print(name)
     print(" " * 5 + size + "розмір")
     if milk_kind == "без молока":
-        if sugar_spoon == 0:
+        if sugar == 0:
             print(" " * 5 + milk_kind, "без цукру", sep=", ")
         else:
-            print(" " * 5 + milk_kind, str(sugar_spoon) + " ложки цукру", sep=", ")
+            print(" " * 5 + milk_kind, str(sugar) + " ложки цукру", sep=", ")
     else:
-        if sugar_spoon == 0:
+        if sugar == 0:
             print(" " * 5 + milk_kind + "молоко", "без цукру", sep=", ")
         else:
             print(
                 " " * 5 + milk_kind + "молоко",
-                str(sugar_spoon) + " ложки цукру",
+                str(sugar) + " ложки цукру",
                 sep=", ",
             )
 
@@ -53,9 +53,7 @@ def order_drink(
         print(" " * 5 + "в закладі")
 
 
+order_drink(name="Лате", size="середній ", sugar=2, milk_kind="вівсяне ", place=True)
 order_drink(
-    name="Лате", size="середній ", sugar_spoon=2, milk_kind="вівсяне ", place=True
-)
-order_drink(
-    name="Капучино", size="великий ", sugar_spoon=0, milk_kind="без молока", place=False
+    name="Капучино", size="великий ", sugar=0, milk_kind="без молока", place=False
 )
