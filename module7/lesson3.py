@@ -58,47 +58,73 @@
 
 
 # Завдання 3
-def travel_bag(
-    days: int,
-    season="літо",
-    main_things=None,
-    add_things=None,
-) -> list:
-    result_list = ["паспорт", "зарядка", "гроші"]
-    summer_things = ["сонцезахисний крем", "окуляри"]
-    autumn_things = ["дощовик"]
-    winter_things = ["шапка", "рукавиці"]
+# def travel_bag(
+#     days: int,
+#     season="літо",
+#     main_things=None,
+#     add_things=None,
+# ) -> list:
+#     result_list = ["паспорт", "зарядка", "гроші"]
+#     summer_things = ["сонцезахисний крем", "окуляри"]
+#     autumn_things = ["дощовик"]
+#     winter_things = ["шапка", "рукавиці"]
+#
+#     if main_things is not None:
+#         for thing in main_things:
+#             result_list.append(thing)
+#
+#     if season == "зима":
+#         for thing in winter_things:
+#             result_list.append(thing)
+#     elif season == "осінь":
+#         for thing in autumn_things:
+#             result_list.append(thing)
+#     else:
+#         for thing in summer_things:
+#             result_list.append(thing)
+#
+#     if days > 7:
+#         result_list.append("додатковий одяг")
+#
+#     if add_things is not None:
+#         for thing in add_things:
+#             result_list.append(thing)
+#
+#     return result_list
+#
+#
+# travel_list = travel_bag(days=8, season="зима", add_things=["санки", "лижі"])
+# print(travel_list)
+# travel_list = travel_bag(days=7, season="зима", add_things=["санки"])
+# print(travel_list)
+#
+# travel_list = travel_bag(days=8, season="літо", add_things=["самокат", "ласти"])
+# print(travel_list)
+# travel_list = travel_bag(days=7, season="літо", add_things=["велосипед"])
+# print(travel_list)
 
-    if main_things is not None:
-        for thing in main_things:
+# Завдання 4
+
+
+def check_forgotten_things(necessary_things=None, packed_things=None) -> list:
+    result_list = []
+    if necessary_things is not None:
+        for thing in necessary_things:
             result_list.append(thing)
 
-    if season == "зима":
-        for thing in winter_things:
-            result_list.append(thing)
-    elif season == "осінь":
-        for thing in autumn_things:
-            result_list.append(thing)
+    if packed_things is not None:
+        for thing in packed_things:
+            result_list.remove(thing)
+
+    if len(result_list) > 0:
+        print(f"Залишилось спакувати {result_list}")
     else:
-        for thing in summer_things:
-            result_list.append(thing)
-
-    if days > 7:
-        result_list.append("додатковий одяг")
-
-    if add_things is not None:
-        for thing in add_things:
-            result_list.append(thing)
-
-    return result_list
+        print("Все готово")
 
 
-travel_list = travel_bag(days=8, season="зима", add_things=["санки", "лижі"])
-print(travel_list)
-travel_list = travel_bag(days=7, season="зима", add_things=["санки"])
-print(travel_list)
+travel_list = ["паспорт", "зарядка", "гроші", "сонцезахисний крем", "окуляри"]
+packed_list = ["сонцезахисний крем", "окуляри"]
 
-travel_list = travel_bag(days=8, season="літо", add_things=["самокат", "ласти"])
-print(travel_list)
-travel_list = travel_bag(days=7, season="літо", add_things=["велосипед"])
-print(travel_list)
+check_forgotten_things(travel_list, packed_list)
+
+check_forgotten_things(travel_list, travel_list)
