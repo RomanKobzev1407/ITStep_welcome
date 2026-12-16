@@ -104,27 +104,137 @@
 # print(travel_list)
 
 # Завдання 4
+# def check_forgotten_things(necessary_things=None, packed_things=None) -> list:
+#     result_list = []
+#     if necessary_things is not None:
+#         for thing in necessary_things:
+#             result_list.append(thing)
+#
+#     if packed_things is not None:
+#         for thing in packed_things:
+#             result_list.remove(thing)
+#
+#     if len(result_list) > 0:
+#         print(f"Залишилось спакувати {result_list}")
+#     else:
+#         print("Все готово")
+#
+#      return result_list
+#
+#
+# travel_list = ["паспорт", "зарядка", "гроші", "сонцезахисний крем", "окуляри"]
+# packed_list = ["сонцезахисний крем", "окуляри"]
+#
+# check_forgotten_things(travel_list, packed_list)
+#
+# check_forgotten_things(travel_list, travel_list)
+
+
+# Завдання 5
+def travel_bag(
+    days: int,
+    season="літо",
+    main_things=None,
+    add_things=None,
+) -> list:
+    result_list = ["паспорт", "зарядка", "гроші"]
+    summer_things = ["сонцезахисний крем", "окуляри"]
+    autumn_things = ["дощовик"]
+    winter_things = ["шапка", "рукавиці"]
+
+    if main_things is not None:
+        for thing in main_things:
+            result_list.append(thing)
+
+    if season == "зима":
+        for thing in winter_things:
+            result_list.append(thing)
+    elif season == "осінь":
+        for thing in autumn_things:
+            result_list.append(thing)
+    else:
+        for thing in summer_things:
+            result_list.append(thing)
+
+    if days > 7:
+        result_list.append("додатковий одяг")
+
+    if add_things is not None:
+        for thing in add_things:
+            result_list.append(thing)
+
+    return result_list
 
 
 def check_forgotten_things(necessary_things=None, packed_things=None) -> list:
     result_list = []
+
     if necessary_things is not None:
-        for thing in necessary_things:
-            result_list.append(thing)
+        for item in necessary_things:
+            result_list.append(item)
 
     if packed_things is not None:
-        for thing in packed_things:
-            result_list.remove(thing)
+        for item in packed_things:
+            if item in result_list:
+                result_list.remove(item)
 
     if len(result_list) > 0:
         print(f"Залишилось спакувати {result_list}")
     else:
         print("Все готово")
 
+    return result_list
 
-travel_list = ["паспорт", "зарядка", "гроші", "сонцезахисний крем", "окуляри"]
-packed_list = ["сонцезахисний крем", "окуляри"]
 
-check_forgotten_things(travel_list, packed_list)
+def get_user_list(hint_text) -> list:
+    user_list = []
+    text = input(hint_text)
+    text.strip()
+    temp_list = text.split(", ")
 
-check_forgotten_things(travel_list, travel_list)
+    for item in temp_list:
+        user_list.append(item)
+
+    return user_list
+
+
+def get_positive_answer(hint_text, variant_list) -> bool:
+    text = input(hint_text)
+    if text in variant_list:
+        return True
+    else:
+        return False
+
+
+def main():
+    positive_list = ["yes", "y", "так", "т"]
+    days = int(input("Введіть кількість днів у подорожі: "))
+    season = input("Введіть пору року під час подорожі: ")
+    answer = get_positive_answer(
+        "Чи бажаєте вказати список необхідних речей? ", positive_list
+    )
+    if answer:
+        things_list = get_user_list("Введіть список речей (через кому з пробілом): ")
+        travel_list = travel_bag(days=days, season=season, add_things=things_list)
+    else:
+        travel_list = travel_bag(days=days, season=season)
+
+    print(f"Поточний список речей {travel_list}")
+
+    answer = get_positive_answer("Чи бажаєте ще взяти інші речі? ", positive_list)
+    if answer:
+        temp_list = get_user_list("Введіть список речей (через кому з пробілом): ")
+        for item in temp_list:
+            things_list.append(item)
+        travel_list = travel_bag(days=days, season=season, add_things=things_list)
+
+    print(f"Поточний список речей {travel_list}")
+
+    packed_list = get_user_list(
+        "Введіть список спакованих речей (через кому з пробілом):"
+    )
+    check_forgotten_things(travel_list, packed_list)
+
+
+if __name__ == "__main__":
+    main()
